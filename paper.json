@@ -15,5 +15,6 @@
   "tex": "paper/main.tex",
   "abstract": "For every fixed integer k≥4, finite k-Visits is strongly NP-complete with pairwise distinct deadlines, even when all deadlines d satisfy N/(2k)<d<12N/5. The proof gives an exact reduction from balanced distinct numerical matching. This is not a theorem for variable k in binary or infinite schedules.",
   "verification": "17 Lean 4.33.1 modules and 44 standard-only probes verify the complete reduction and output bounds. The source hardness and complexity argument are given in the paper. Independent exact Python verification and cold replay passed.",
-  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication.",
+  "doi": "10.5281/zenodo.25132532"
 }

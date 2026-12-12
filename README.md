@@ -1,5 +1,7 @@
 # Finite Pinwheel Scheduling with Distinct Deadlines and Four or More Visits
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25132532.svg)](https://doi.org/10.5281/zenodo.25132532)
+
 **Yuanhongde Wang** · [ORCID](https://orcid.org/0009-0002-0915-1481) · [Preprint](paper/main.pdf) · [Proof audit](verification/REVIEW.md)
 
 For every fixed integer **k ≥ 4**, finite k-Visits is strongly NP-complete even when the deadlines are all distinct and each deadline d satisfies
