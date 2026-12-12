@@ -1,0 +1,19 @@
+{
+  "title": "Finite Pinwheel Scheduling with Distinct Deadlines and Four or More Visits",
+  "authors": [
+    {
+      "given-names": "Yuanhongde",
+      "family-names": "Wang",
+      "orcid": "https://orcid.org/0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-13",
+  "version": "1.0.0",
+  "status": "preprint",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "For every fixed integer k≥4, finite k-Visits is strongly NP-complete with pairwise distinct deadlines, even when all deadlines d satisfy N/(2k)<d<12N/5. The proof gives an exact reduction from balanced distinct numerical matching. This is not a theorem for variable k in binary or infinite schedules.",
+  "verification": "17 Lean 4.33.1 modules and 44 standard-only probes verify the complete reduction and output bounds. The source hardness and complexity argument are given in the paper. Independent exact Python verification and cold replay passed.",
+  "aiDisclosure": "AI tools assisted research, writing, and formal verification. This is a preprint, not a peer-reviewed publication."
+}

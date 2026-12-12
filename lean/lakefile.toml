@@ -1,0 +1,13 @@
+name = "fixed_visits"
+version = "1.0.0"
+defaultTargets = ["FixedVisits"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "FixedVisits"
+roots = ["Clock","Bands","Traffic","Flow","Slots","Scale","Puncture","Rotate","Model","Plan","Stub","Calendar","Rigid","Reverse","Padding","Reflect","Result"]
+leanOptions = {warningAsError = true}

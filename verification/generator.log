@@ -1,0 +1,8 @@
+generator k 4 L 2 deadlines 336284 exact match
+generator k 5 L 2 deadlines 650476 exact match
+generator k 6 L 2 deadlines 1116714 exact match
+generator k 7 L 2 deadlines 1765016 exact match
+generator k 8 L 2 deadlines 2625336 exact match
+generator k 9 L 2 deadlines 3727738 exact match
+generator k 4 L 5 deadlines 840710 exact match
+generator k 5 L 4 deadlines 1300952 exact match

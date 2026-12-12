@@ -1,0 +1,42 @@
+{
+  "status": "SOLVED",
+  "headline": "For every fixed k ≥ 4, finite k-Visits with distinct deadlines is strongly NP-complete, even under N/(2k) < d < 12N/5.",
+  "theorems": [
+    "MultiVisit.all_fixed: for every balanced bounded numerical matching instance and k ≥ 4, the generated deadline set has N < 6000 k³ L, satisfies the strict deadline bounds and is schedulable if and only if the input has a perfect numerical matching.",
+    "The external source hardness theorem, bit-complexity analysis and NP membership are justified in the accompanying paper."
+  ],
+  "lean_files": [
+    "lean/Clock.lean",
+    "lean/Bands.lean",
+    "lean/Traffic.lean",
+    "lean/Flow.lean",
+    "lean/Slots.lean",
+    "lean/Scale.lean",
+    "lean/Puncture.lean",
+    "lean/Rotate.lean",
+    "lean/Model.lean",
+    "lean/Plan.lean",
+    "lean/Stub.lean",
+    "lean/Calendar.lean",
+    "lean/Rigid.lean",
+    "lean/Reverse.lean",
+    "lean/Padding.lean",
+    "lean/Reflect.lean",
+    "lean/Result.lean"
+  ],
+  "verify_cmd": "python3 -B verification/discrete.py && python3 -B verification/calendar_exact.py && python3 -B verification/generator_check.py && (cd lean && lake exe cache get && lake build FixedVisits)",
+  "verification": {
+    "version": "Lean 4.33.1 + Mathlib v4.33.1",
+    "axiom_reports": 44,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "exact_load_cells": 492,
+    "calendar_slots": 17350912,
+    "independent_generator_deadlines": 12363226,
+    "independent_cold_replay": "PASS",
+    "external_peer_review": false
+  }
+}

@@ -1,0 +1,7 @@
+chord q=8..499: 934/945 at 19
+chord q>=500: 9683/10080 + 15 / q <= 49927/50400
+k 4 L 2 match 1 N 336284 slots 1345136 cuts 1921 extra 8 nominal gap failures 0
+k 5 L 2 match 1 N 650476 slots 3252380 cuts 3001 extra 20 nominal gap failures 0
+k 6 L 2 match 1 N 1116714 slots 6700284 cuts 4321 extra 24 nominal gap failures 0
+k 4 L 5 match 0 N 840710 slots 3362840 cuts 4801 extra 20 nominal gap failures 1
+k 4 L 4 match 1 N 672568 slots 2690272 cuts 3841 extra 16 nominal gap failures 0

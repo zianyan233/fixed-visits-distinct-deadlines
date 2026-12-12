@@ -1,0 +1,67 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [1054/1071] Built Clock (2.7s)
+info: Clock.lean:184:0: 'MultiVisit.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Clock.lean:185:0: 'MultiVisit.short_bound' depends on axioms: [propext]
+info: Clock.lean:186:0: 'MultiVisit.all_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1055/1071] Built Bands (1.2s)
+info: Bands.lean:75:0: 'MultiVisit.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1056/1071] Built Traffic (1.5s)
+info: Traffic.lean:137:0: 'MultiVisit.row_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Traffic.lean:138:0: 'MultiVisit.volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1057/1071] Built Flow (3.7s)
+info: Flow.lean:202:0: 'MultiVisit.Blueprint.late' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow.lean:203:0: 'MultiVisit.Blueprint.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Flow.lean:204:0: 'MultiVisit.Blueprint.head' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1058/1071] Built Slots (1.6s)
+info: Slots.lean:186:0: 'MultiVisit.stamp_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slots.lean:187:0: 'MultiVisit.Blueprint.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slots.lean:188:0: 'MultiVisit.Blueprint.successive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Slots.lean:189:0: 'MultiVisit.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1059/1071] Built Scale (3.2s)
+info: Scale.lean:85:0: 'MultiVisit.build' depends on axioms: [propext, Quot.sound]
+ℹ [1060/1071] Built Puncture (1.8s)
+info: Puncture.lean:136:0: 'MultiVisit.Scale.slot_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Puncture.lean:137:0: 'MultiVisit.Scale.free_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Puncture.lean:138:0: 'MultiVisit.Scale.free_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1061/1071] Built Rotate (1.9s)
+info: Rotate.lean:127:0: 'MultiVisit.Scale.cycle_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rotate.lean:128:0: 'MultiVisit.Scale.cycle_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rotate.lean:129:0: 'MultiVisit.Scale.cycle_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1062/1071] Built Model (2.4s)
+info: Model.lean:209:0: 'MultiVisit.Data.abnormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Model.lean:210:0: 'MultiVisit.Data.blueprint' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1063/1071] Built Plan (1.9s)
+info: Plan.lean:149:0: 'MultiVisit.Plan.chosen_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plan.lean:150:0: 'MultiVisit.Plan.chosen_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Plan.lean:151:0: 'MultiVisit.Plan.chosen_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1064/1071] Built Stub (1.8s)
+info: Stub.lean:122:0: 'MultiVisit.Data.Late.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Stub.lean:123:0: 'MultiVisit.Data.full_late' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1065/1071] Built Calendar (1.5s)
+info: Calendar.lean:136:0: 'MultiVisit.Plan.calendar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Calendar.lean:137:0: 'MultiVisit.Plan.ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Calendar.lean:138:0: 'MultiVisit.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1066/1071] Built Rigid (2.0s)
+info: Rigid.lean:166:0: 'MultiVisit.Data.tight_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rigid.lean:167:0: 'MultiVisit.Data.rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Rigid.lean:168:0: 'MultiVisit.Data.Q_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1067/1071] Built Reverse (1.0s)
+info: Reverse.lean:142:0: 'MultiVisit.Data.barrier_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reverse.lean:143:0: 'MultiVisit.Data.Last_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reverse.lean:144:0: 'MultiVisit.Data.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1068/1071] Built Padding (1.5s)
+info: Padding.lean:208:0: 'MultiVisit.Source.pad_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Padding.lean:209:0: 'MultiVisit.Source.total_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Padding.lean:210:0: 'MultiVisit.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1069/1071] Built Reflect (1.6s)
+info: Reflect.lean:110:0: 'MultiVisit.Source.reflected_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Reflect.lean:111:0: 'MultiVisit.Source.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1070/1071] Built Result (1.9s)
+info: Result.lean:155:0: 'MultiVisit.Data.deadline_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:156:0: 'MultiVisit.Source.deadline_properties' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Result.lean:157:0: 'MultiVisit.all_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1071 jobs).
+
+real	0m37.400s
+user	0m46.589s
+sys	0m6.562s

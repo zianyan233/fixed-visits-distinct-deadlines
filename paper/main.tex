@@ -1,0 +1,321 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{unicode-math}
+\usepackage{lmodern}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=27mm,right=27mm,headheight=14pt,headsep=7mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{153A54}
+\definecolor{accent}{HTML}{14645D}
+\usepackage[unicode,colorlinks=true,urlcolor=accent,linkcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Finite Pinwheel Scheduling with Distinct Deadlines and Four or More Visits},pdfauthor={Yuanhongde Wang}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 0.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sct}[2]{\par\vspace{3pt}{\color{ink}\Large\bfseries #1\quad #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\qend}{\hfill\(\square\)}
+\newcommand{\band}[2]{(#1,#2]_L}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\tot}{\sigma}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\NM}{\textsc{NMTS}}
+\newcommand{\TV}{\textsc{3-Visits}}
+\makeatletter
+\def\ps@research{\def\@oddhead{\hbox to\textwidth{\small\color{ink}%
+Yuanhongde Wang\hfil Fixed visit counts and distinct deadlines}}%
+\let\@evenhead\@oddhead\def\@oddfoot{\hbox to\textwidth{\small\color{ink}%
+Finite pinwheel scheduling\hfil\thepage}}\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{research}
+\raggedbottom
+\begin{document}
+\fontsize{11.45pt}{14.9pt}\selectfont
+\thispagestyle{plain}
+{\small\color{accent}\bfseries PREPRINT \enspace / \enspace VERSION 1.0.0 \hfill 12 December 2026}
+\par\vspace{5pt}
+{\huge\color{ink}\bfseries Finite Pinwheel Scheduling with Distinct\\[4pt]Deadlines and Four or More Visits}\par
+\vspace{4pt}
+{\large Yuanhongde Wang}\quad
+\href{https://orcid.org/0009-0002-0915-1481}{\small 0009-0002-0915-1481}
+
+\lead{Abstract.} For each fixed \(k\ge4\), scheduling exactly \(k\) visits per task is strongly NP-complete even if all deadlines are different. Our reduction has two parts. A finite prefix encodes numerical matching through two forced sums of visit times. The remaining visits must still be scheduled, and their number grows with \(k\). We advance the clocks of selected congruence classes before sorting the visits. A uniform bound on the number of clocks in a short interval makes this ordering feasible. The construction, its equivalence in both directions and its size bounds are proved in Lean.
+
+\sct{1}{Problem and result}
+In \(k\)-Visits [1, 2] each task has a positive integer deadline. We require a set \(\DD\) of \(N\) distinct deadlines and identify the tasks by these numbers. A schedule assigns slots \(t_j(d)\) to \(d\in\DD\), \(1\le j\le k\). Each integer from 1 through \(kN\) is used once, and
+\[
+          1\le t_j(d)-t_{j-1}(d)\le d,\qquad t_0(d)=0 .       \tag{1}
+\]
+There is no condition from the last visit to the end of the schedule.
+
+\lead{Theorem 1.} \emph{For every fixed integer \(k\ge4\), \(k\)-Visits is strongly NP-complete even on sets of distinct deadlines satisfying}
+\[
+            \frac{N}{2k}< d < \frac{12N}{5}
+            \quad\text{\emph{for every task.}}               \tag{2}
+\]
+
+The distinction between sets and multisets is essential for two visits: sets admit a linear-time algorithm [1], whereas multiplicity two already suffices for hardness [2]. The complexity for larger fixed counts was raised in [1, Section 7] and [2, Section 8]. A companion note [4] treats the three-visit conjecture [2, Conjecture 62]. The proof here shares its use of forced sums, but does not use that result. A three-visit schedule need not extend to more visits. This is why we build a separate extension mechanism that works uniformly in \(k\).
+
+\lead{Source.} Write \(\tot A=\sum_{a\in A}a\). In numerical matching with target sums, given three sets \(A,B,B'\) of \(n\) positive integers each, pair their entries into triples \(a+b=c\) with \(c\in B'\). This is strongly NP-hard, even with all entries distinct [3, Corollary 8]. We require \(\tot A+\tot B=\tot B'\). An unbalanced input is automatically negative and can be replaced by \(A=B=\{1,2\}\), \(B'=\{1,5\}\), a balanced negative instance. Distinctness is required only within each set.
+
+\newpage
+\sct{2}{Building the deadlines}
+Write \(L=\max(A\cup B\cup B')\) and assume \(n\ge1\). Intervals denote integer sets, open on the left and closed on the right unless specified otherwise. Set
+\[
+\begin{aligned}
+ m&=kL, &h&=\lfloor k/2\rfloor, & C&=3000km, & T&=kC=4R,\\
+ S&=C/2-hL, &U&=(k-1)C-36m, & F&=(k-1)(C+36m), & W&=2F.
+\end{aligned}
+\]
+In particular \(R\) is integral, and \(U,W\) are multiples of six. The first \(W\) positions constitute the prefix. We will use the following inequalities:
+\[
+\begin{gathered}
+ kS=2R-hm,\qquad (k+1)m<S,\qquad S+2m<C,\qquad 2S\le C,\\
+ C+36m<2R,\quad hC\le2R,\quad (h+1)C>2R+16m,\\
+ U>\max\{(k-2)C,\,2R+15m\},\qquad U+30m\le F<T,\\
+ T+36km\le 2U,\qquad 6R<W<8R,\qquad T-F>2950km . \tag{3}
+\end{gathered}
+\]
+These follow by substitution. For instance \(2U-T=(k-2)C-72m\); also \(W-6R=(k/2-2)C+72(k-1)m>0\), including \(k=4\).
+
+\lead{Matching data.} Append triples \(a=b=2L+i,\ c=4L+2i\) for \(1\le i\le m-n\). This preserves balance and distinctness within each set. The old targets require old summands, so padding preserves solvability both ways. Now \(a,b\le2m\) and \(c\le4m\). Use the reflected lists
+\[
+ X=\{C+36m+1-6a\},\quad Y=\{U+30m-6b\},\quad Z=\{T+30m+1-6c\}.
+\]
+Each has \(m\) elements. The two summand offsets add to the target offset, so \(x+y=z\) exactly when \(a+b=c\), and \(\tot X+\tot Y=\tot Z\). We have
+\[
+ X\subseteq(C,C+36m],\quad Y\subseteq(U,U+30m],\quad Z\subseteq(T,T+30m].
+\]
+Every \(y\) is divisible by six and every \(z\) is odd.
+
+\lead{Four disjoint sets.} Put \(I_j=(jC-m,jC]\) for \(1\le j\le k-2\), \(I=\bigcup_j I_j\), and \(b(d)=3d-\mathbf{1}_{2\mid d}\). Use the deadlines
+\[
+ \begin{aligned}
+ P&=(S,2S],& D&=(2R,T]\mathbin{\backslash}(I\cup Y),\\
+ X&\text{ as above},&
+ E&=(T,W]\mathbin{\backslash}\bigl(Z\cup\{2d:d\in D\}\cup\{b(d):d\in D\}\bigr).
+ \end{aligned}                                             \tag{4}
+\]
+Thus \(\DD=P\cup X\cup D\cup E\). The sets \(Y,Z\) are reserved slots, not additional tasks. No matching is used to compute the input.
+
+\newpage
+\sct{3}{A prefix independent of feasibility}
+The absolute bound of visit \((d,j)\) is \(jd\), by summing (1). We first place exactly the visits with absolute bound at most \(W\). The following is a \emph{nominal} arrangement: for now, the last gap on a task of \(X\) need not be valid.
+
+Choose arbitrary bijections \(i:X\to[1,m]\), \(y:X\to Y\) and \(z:X\to Z\). For \(x\in X\), use positions
+\[
+    jC-m+i(x)\quad(1\le j\le k-2),\qquad y(x),\qquad z(x).
+\]
+All \(k\) visits belong to the prefix, since \(kx\le T+36km\le2U\le W\). Positions increase by (3). The first visit is at most \(C\); differences before the last are at most \(C\), since \(y(x)\le(k-1)C-6m\). If the bijections give a matching, the last difference is exactly \(x\).
+
+\lead{Rotating blocks.} For \(P\), all \(k\) visits are due by \(T\), since \(2kS\le T\). Use the free slots in \([1,2R]\) outside \(I\). Exactly the first \(h\) holes \(I_j\) occur here, so \(kS\) slots are free. The slot of rank \(r\), starting at one, is
+\[
+              \phi(r)=r+m\left\lfloor\frac{r-1}{C-m}\right\rfloor .
+\]
+Indeed each complete block of \(C\) slots ends with \(m\) reserved slots; any final partial block contains none. For visit \(j\) of task \(S+i\), \(1\le i\le S\), use rank \((j-1)S+\pi_j(i)\) with \(u_j=(k+1-j)m\) and
+\[
+ \pi_j(i)=\begin{cases}
+ u_j+i & i\le m,\\
+ i-m & m<i\le u_j+m,\\
+ i & i>u_j+m .
+ \end{cases}
+\]
+This permutes each block of ranks by moving its first \(m\) entries past the next \(u_j\). First visits occur by \(S\), since \(S<C-m\). Successive rank differences are \(S-m\) for \(i\le m\), \(S\) for \(m<i\le2m\), and either \(S\) or \(S+m\) for larger \(i\). Each is positive and less than \(C-m\). Passing to \(\phi\) adds at most \(m\) to the difference, so it never exceeds \(S+i\).
+
+\lead{The remaining slots.} For \(d\in D\) use \(d\), then \(2d\) if \(2d\le W\), then \(b(d)\) if \(3d\le W\). No fourth visit is due. The shifted third slots are odd, strictly increasing in \(d\), and above \(6R\); they avoid \(Z\) and all even second slots. A shift cannot move a visit from beyond \(W\) into the prefix since \(6\mid W\). These gaps meet (1). Each \(e\in E\) has only its first visit due; put it at \(e\).
+
+Below or at \(2R\), we have exactly the rotation and the reserved holes. Up to \(T\) the first visits from \(D\) fill the complement of the other holes and \(Y\). Above \(T\), (4) fills exactly the unused slots. Thus the nominal prefix is bijective, even without a matching.
+
+\newpage
+\sct{4}{Recovering a matching from an arbitrary schedule}
+Let \(A(u)\) count the visits with absolute bound at most \(u\). A schedule places these visits by \(u\). Thus \(A(u)\ge u\) forces them to occupy every slot through \(u\), excluding every later-bound visit. We call this a tight cut.
+
+\lead{Lemma 2.} \emph{There is a tight cut at \(T\) and at every integer \(u\) with \(2U\le u\le W\) and \(6\nmid u+1\).}
+
+\lead{Proof.} Count using the nominal prefix, not the unknown schedule. At \(T\) the counted visits are exactly all visits of \(P\), the first \(k-1\) of \(X\) and the first of \(D\): indeed \((k-1)x\le F<T<kx\). Their nominal slots fill \([1,T]\). At the later cuts all visits of \(P\) and \(X\) are counted, and all other nominal slots equal their bounds except for displaced third visits. Such a displacement crosses a cut only if \(u=3d-1\) for even \(d\), when \(6\mid u+1\).\qend
+
+\lead{Pinning.} For each \(f\in(U,F]\mathbin{\backslash} Y\), task \(f\) belongs to \(D\), since every hole ends below \(U\). If \(3\nmid f\), the cut \(2f-1\) forces the second visit to \(2f\), hence the first to \(f\). If \(3\mid f\), use the cut \(2f-2\). The second visit is at least \(2f-1\), so the first is at least \(f-1\). But \(f-1>U\) and \(f-1\notin Y\) since \(U\) and every element of \(Y\) are divisible by three. The previous case pins the first visit of task \(f-1\) there. Hence \(t_1(f)=f\) in both cases.
+
+\lead{Two opposed inequalities.} Let \(Q=\{t_{k-1}(x):x\in X\}\) and \(J=\{t_k(x):x\in X\}\). Every element of \(Q\) is at most \(F\). Pinning gives \(Q\mathbin{\backslash} Y\subseteq[1,U]\), so \(\tot Q\le\tot Y\), with equality only for \(Q=Y\).
+
+Every element of \(J\) is above \(T\) by Lemma 2. Let \(B_0=(T,T+30m]\). Each \(i\in B_0\mathbin{\backslash} Z\) is the absolute bound of a designated visit other than these last visits:
+\begin{itemize}\setlength{\itemsep}{1pt}
+ \item For even \(i\), use the second visit of \(i/2\). This deadline is in \((2R,2R+15m]\), disjoint from both \(Y\) and the holes by (3).
+ \item For odd \(i\), use the first visit of \(i\in E\): no third slot occurs this early.
+\end{itemize}
+The designated slots \(g(i)\) satisfy \(T<g(i)\le i\). Their set \(G\) is disjoint from \(J\). Thus \(G\cup J\) has \(|B_0|\) elements above \(T\), giving
+\[
+       \tot G+\tot J\ge\tot B_0,\qquad \tot G\le\tot(B_0\mathbin{\backslash} Z).
+\]
+Hence \(\tot J\ge\tot Z\), with equality only if \(G\cup J=B_0\) and every \(g(i)=i\), so \(J=Z\). Now (1) and balance give
+\[
+       \tot Z\le\tot J\le\tot X+\tot Q\le\tot X+\tot Y=\tot Z .
+\]
+All last gaps on \(X\) equal their deadlines, recovering a matching by \(x+t_{k-1}(x)=t_k(x)\).
+
+\newpage
+\sct{5}{Completing the prefix: shifted clocks}
+It remains to show that a matching always extends to a full schedule. A \emph{tail visit} has \(jd>W\), thus \(d\in D\cup E\) and \(2\le j\le k\). Assign a fixed advance \(pR\) to each such task \(d\) and sort tail visits by the integer clock
+\[
+             s_j(d)=jd-pR,                                      \tag{5}
+\]
+breaking ties by increasing \(d\). Append them after the nominal prefix. Successive clocks for one task differ by \(d\). The point of the advance is to keep the number of other clocks in such a window below \(d\).
+
+\lead{Eight bands.} Each row uses deadlines in \((aR,bR]\) with the indicated congruences. The weight \(w\) is the sum of reciprocal steps of the \(c\) indicated progressions. Only actual tasks and tail visits are scheduled.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{c cc c c c l}
+\hline
+group &\(a\)&\(b\)&\(p\)&\(w\)&\(c\)& permitted residues\\ \hline
+\(D\)&2&3&0&1&1&all\\
+\(D\)&3&4&0&1&1&all\\
+\(E\)&4&5&0&\(1/2\)&1&odd\\
+\(E\)&5&6&0&\(1/3\)&2&\(3,5\bmod 6\)\\
+\(E\)&5&6&2&\(1/6\)&1&\(1\bmod 6\)\\
+\(E\)&6&7&0&\(1/6\)&1&\(1\bmod 6\)\\
+\(E\)&7&8&2&\(1/18\)&1&\(1\bmod 18\)\\
+\(E\)&7&8&6&\(1/9\)&2&\(7,13\bmod 18\)\\ \hline
+\end{tabular}
+\end{center}
+
+Every deadline of \(E\) not in a row is \emph{exceptional}, with \(p=0\). Since \(p\le2a-8\) in the rows for \(E\), every \(E\)-clock is strictly above \(8R\). Every \(D\)-clock equals its bound and hence exceeds \(W\) on the tail.
+
+\lead{Lemma 3.} \emph{There are at most \(2km\) exceptional deadlines.}
+
+\lead{Proof.} Put \(B=I\cup Y\), with \(|B|\le km\). If \(e\in E\) is even, then \(2R<e/2\le F<T\), so \(e/2\in B\) since otherwise the second visit at \(e\) was reserved. If \(e>6R\) is odd but not \(1\bmod 6\), set \(f=\lceil e/3\rceil\). Then \(2R<f\le T\). For \(e\equiv3\bmod6\), \(3f=e\) and \(f\) is odd; for \(e\equiv5\bmod6\), \(3f=e+1\le W\) and \(f\) is even. Thus \(b(f)=e\) in both cases, so \(f\in B\). These two types of exceptions belong to the images of \(B\) under \(d\mapsto 2d\) and \(d\mapsto b(d)\), respectively.\qend
+
+\lead{Window notation.} Write \(M[s,t]\) for the number of tail visits whose clocks fall in the closed integer interval \([s,t]\), counting all ties. We will use only windows of width \(t-s\le8R\). The next section gives the counting estimate that makes (5) work.
+
+\newpage
+\sct{6}{A discrete bound for the eight bands}
+\lead{Lemma 4.} \emph{If \(8R\le s\le t\) and \(t-s\le8R\), then}
+\[
+                 M[s,t]\le \frac{199}{200}(t-s)+10k+4km.       \tag{6}
+\]
+
+\lead{Proof.} Fix a row \((a,b,p,w,c)\) and index \(j\). Suppose the permitted deadlines with clocks in the window are nonempty, with extremes \(d_1,d_2\). Their number is at most \(c+w(d_2-d_1)\) by spacing. Charge \(w/j\) to each integer \(v\) with \(jd_1-pR\le v<jd_2-pR\). The charges sum to \(w(d_2-d_1)\). With \(q=\lfloor v/R\rfloor\) we have \(ja\le q+p<jb\), so a charge is possible only for
+\[
+       l=\left\lfloor\frac{q+p}{b}\right\rfloor<j\le
+       \left\lfloor\frac{q+p}{a}\right\rfloor=u .
+\]
+All charges occur in \([s,t)\). For any integer \(q\ge8\), \(u\ge1\) and
+\[
+ \sum_{l<j\le u}\frac1j \ \le\
+ H(l,u)=\frac{(u-l)(u+l+1)}{2u(l+1)} .
+\]
+Indeed \(1/j\le (u+l+1-j)/(u(l+1))\) by \((j-l-1)(u-j)\ge0\); sum over \(j\).
+
+We claim \(\sum_{\rm rows} wH(l,u)\le199/200\) at every \(q\). For \(8\le q<500\) the following complete integer certificate uses \(r=18w\) and rounds each summand strictly upward at scale \(36000\):
+\begin{center}
+\begin{tabular}{l}
+\texttt{for q = 8,...,499:}\\
+\texttt{\quad z = 0}\\
+\texttt{\quad for (a,b,p,w,c) in the eight rows:}\\
+\texttt{\qquad l = (q+p) div b; u = (q+p) div a; r = 18*w}\\
+\texttt{\qquad z += (1000*r*(u-l)*(u+l+1)) div (u*(l+1)) + 1}\\
+\texttt{\quad assert z <= 35820}
+\end{tabular}
+\end{center}
+This finite inequality is proved by kernel evaluation; exact rational evaluation without rounding gives maximum \(934/945\) at \(q=19\). For \(q\ge500\), set \(v_0=l+1\). If \(u\ge v_0\), then \(u/v_0\le b/a\) and
+\[
+ H=\tfrac12(u/v_0-v_0/u)+\tfrac12(1/u+1/v_0)
+       \le \tfrac12(b/a-a/b)+b/q.
+\]
+This upper bound also holds if \(u=l\). Weighting and summing gives \(9683/10080+15/q<199/200\).
+
+Summing the charges first by \(v\) gives the first term in (6). The \(c\)'s sum to ten per visit index, covering all rounding costs, also for empty rows. Each exception contributes at most two visits since its spacing exceeds \(4R\), proving (6).\qend
+
+\newpage
+\sct{7}{Why every gap is legal}
+For \(W<s\le t\le8R\), only second and third visits of \(D\) can occur: \(E\)-clocks are larger and \(4d>8R\) on \(D\). These clocks are multiples of two and three respectively. Therefore \(M[s,t]\le5(t-s)/6+2\). Since \(6\mid W\), there is a sharper bound at the prefix:
+\[
+                  M[W+1,t]\le5(t-W)/6\quad(W<t\le8R).        \tag{7}
+\]
+This counts both visits at a multiple of six when both are present.
+
+Let \(\Delta=10k+4km+2\). From the parameters, \(\Delta\le7km\) since \(k,m\ge4\). Consequently
+\[
+           200\Delta+200\le2R,\qquad 6\Delta+6\le8R-W.        \tag{8}
+\]
+For the second inequality use \(8R-W=2(T-F)>5900km\). For any window of width at most \(8R\) above \(W\), split at \(8R\) if necessary and use (6) and the first bound above. Counting the split point twice cannot hurt, so
+\[
+               M[s,t]\le\frac{199}{200}(t-s)+\Delta .
+\]
+
+\lead{Two consecutive tail visits.} Their clocks are \(s\) and \(s+d\), with \(2R<d\le W<8R\). Thus their positions increase strictly and differ by at most \(M[s,s+d]\le d\), by (8). This accounts for either ordering of any ties at the endpoints.
+
+\lead{The first tail visit.} Let \(t\) be its clock. The preceding visit exists: all deadlines are at most \(W\). Its absolute bound is \((j-1)d\le W\), hence \(t\le jd\le W+d\). The current visit is placed at or before \(W+M[W+1,t]\).
+
+If \(t\le8R\), (7) puts it by \(t\). Here \(d\in D\) and \(j=2\) or 3, so the preceding slot is exactly \((j-1)d\). Otherwise (7), (6) and (8) give
+\[
+\begin{aligned}
+ W+M[W+1,t]
+   &\le W+\frac56(8R-W)+\frac{199}{200}(t-8R)+\Delta\\
+   &\le t-1 .
+\end{aligned}
+\]
+The use of (6) is valid since \(t-8R\le W+d-8R<8R\). Even if the preceding slot was a third visit displaced one slot early, it is at least \((j-1)d-1\), so the gap is at most \(d\). It is positive since the preceding slot is in the prefix.
+
+Every remaining visit is appended once, in increasing order within its task. This completes the schedule whenever a matching exists. Together with Section 4 it proves the equivalence.
+
+\newpage
+\sct{8}{Size and strong NP-completeness}
+Let \(N=S+m+|D|+|E|\). Since \(|I\cup Y|\le km\),
+\[
+             2R-km\le |D|\le2R .
+\]
+For a lower bound on \(E\), take the \(R\) odd numbers in \((4R,6R]\) and all numbers congruent to one modulo six in \((6R,W]\). The latter contribute \(W/6-R\) since \(6\mid W\). No such number is \(2d\) or \(b(d)\) for \(d\in D\), because \(b(d)>6R\) and \(b(d)\equiv3,5\bmod 6\). Only \(Z\) can remove one of them. Thus
+\[
+       |E|\ge W/6-m,\qquad N\ge S+2R-km+W/6>5W/12 ,
+\]
+using \(S>km\) and \(W<8R\). Since every deadline is at most \(W\), we obtain the upper bound in (2).
+
+Conversely there are \(F-2R\) odd slots in \((4R,W]\). Even members of \(E\) are exceptional, so \(|E|\le F-2R+2km\). Hence
+\[
+ N\le S+m+F+2km<T-2hm=2kS .
+\]
+Indeed \(S\le C/2=1500km\), \(2h\le k\) and \(T-F>2950km\). Each deadline exceeds \(S\), proving the other half of (2).
+
+\lead{Complexity.} We have \(N\le W<2T=6000k^3L\). For fixed \(k\), the deadlines can be produced by enumerating the intervals and testing the exclusions in (4), for instance by marking integer arrays up to \(2T\) and ignoring excluded values above the output range. The required arithmetic has \(O(\log(2L))\) bits per number for fixed \(k\). This is a polynomial-time many-one reduction from the unary form of the strongly hard problem [3]. It does not require time polynomial in \(\log L\) alone on arbitrary binary source instances. The output integers are linearly bounded in \(N\). A list of \(kN\) slots can be checked in polynomial time by keeping the previous position and count for each task. This proves Theorem 1.\qend
+
+\lead{Scope.} The proof needs neither a promise on the order of first visits nor deadlines varying from visit to visit. The construction is uniform in the mathematical parameter \(k\); the complexity assertion fixes \(k\) before the input is given. It is not a classification for binary-encoded visit counts or for infinite pinwheel schedules.
+
+\newpage
+\sct{9}{Verification}
+\lead{Main formal statement.} The theorem \texttt{MultiVisit.all\_fixed} in \texttt{Result.lean} takes a balanced finite-set input with entries in \([1,L]\) and an integer \(k\ge4\). For the output \(\DD\), it proves \(N<6000k^3L\), positivity, both strict inequalities in (2), and equivalence of schedule feasibility with a matching. No auxiliary arrangement, bound on the load, or matching is assumed. The proof includes all 492 short cells in Lemma 4.
+
+A schedule maps the visit domain \(\DD\times[1,k]\) onto the slot interval \([1,kN]\), subject to (1). The two sets have the same cardinality, hence the map is injective. The formal cut argument needs only \(A(u)\ge u\) since a feasible schedule provides the reverse inequality.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{ll}
+\hline
+Modules & Role\\ \hline
+\texttt{Clock, Bands, Traffic} & Chords, integer progressions and charging\\
+\texttt{Flow, Slots} & Bounds on clock counts and tail scheduling\\
+\texttt{Scale, Puncture, Rotate} & Parameter arithmetic and first-block rotations\\
+\texttt{Model, Plan, Stub, Calendar} & Deadlines, nominal prefix and completion\\
+\texttt{Rigid, Reverse} & Forced first slots and recovery of the matching\\
+\texttt{Padding, Reflect, Result} & Source equivalence, sizes and final theorem\\ \hline
+\end{tabular}
+\end{center}
+
+The external hardness theorem, running times and membership in NP are ordinary mathematical arguments, not Lean assumptions. The accompanying Lean 4.33.1 development uses Mathlib; all 44 axiom probes report subsets of the three standard axioms.
+
+\lead{Independent exact computation.} One program recomputes the complete chord certificate using rational numbers. Another builds five nominal calendars, including four matching examples with \(k\in\{4,5,6\}\) and a balanced negative control. It checks all \(17\,350\,912\) slots, the cuts and the per-task gap conditions. The negative control exhibits a failed last gap on \(X\); a failed nominal arrangement alone would not prove nonexistence. The universal reverse implication is proved in Section 4.
+
+\sct{}{References}
+{\small
+[1] S. Kanellopoulos, C. Pergaminelis, M. Kokkou, E. Markou and A. Pagourtzis.
+Finite Pinwheel Scheduling: the \emph{k}-Visits Problem. \emph{SODA 2026}, 355--371.
+\href{https://doi.org/10.1137/1.9781611978971.16}{doi:10.1137/1.9781611978971.16}.
+Extended version: \href{https://arxiv.org/abs/2507.11681v5}{arXiv:2507.11681v5}, Sections 2.2 and 7.
+
+[2] S. Kanellopoulos, G. Mitropoulos, C. Pergaminelis and T. Tolias.
+Hardness, Tractability and Density Thresholds of Finite Pinwheel Scheduling Variants.
+\emph{ICALP 2026}, LIPIcs 374, Article 122.\newline \href{https://doi.org/10.4230/LIPIcs.ICALP.2026.122}{doi:10.4230/LIPIcs.ICALP.2026.122}. See Definition 2 and Sections 7--8.
+
+[3] H. Hulett, T. G. Will and G. J. Woeginger. Multigraph realizations of degree sequences: Maximization is easy, minimization is hard. \emph{Operations Research Letters} 36(5), 594--596, 2008. \href{https://doi.org/10.1016/j.orl.2008.05.004}{doi:10.1016/j.orl.2008.05.004}. See the appendix, Corollary 8.
+
+[4] Y. Wang. \emph{Three Visits with Distinct Deadlines Are Strongly NP-Complete}. Separate preprint, 2026.
+}
+\end{document}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this proof or verification code, please cite the preprint."
+type: software
+title: "Finite Pinwheel Scheduling with Distinct Deadlines and Four or More Visits"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+version: "1.0.0"
+license: MIT
+keywords:
+  - finite pinwheel scheduling
+  - distinct deadlines
+  - numerical matching
+  - strong NP-completeness
+  - formal verification
